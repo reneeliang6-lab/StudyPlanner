@@ -116,6 +116,16 @@ function updateStats() {
     document.getElementById("totalTasks").textContent = total;
     document.getElementById("completedTasks").textContent = completed;
     document.getElementById("remainingTasks").textContent = remaining;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent = 
+        percentage + "% completed";
 }
 
 displayTasks();
