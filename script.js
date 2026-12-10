@@ -48,9 +48,28 @@ function displayTasks() {
 
         const taskText = document.createElement("span");
 
-        taskText.textContent =
-            `${task.name} | ${task.subject} | Due: ${task.deadline}`;
+        const today = new Date();
+        today.setHours(0,0,0,0);
 
+        const deadline = new Date(task.deadline + "T00:00:00");
+        const difference = Math.ceil(
+            (deadline - today) / (1000 * 60 * 60 * 24)
+        );
+
+        let deadlineLabel;
+        if (task.completed) {
+            deadlineLabel = "Done";
+        } else if (difference< 0) {
+            deadlineLabel = `Overdue by ${Math.abs(difference)} day(s)`;
+            li.classList.add("overdue");
+        } else if (difference === 0) {
+            deadlineLabel = "Due today";
+        } else {
+            deadlineLabel = `${difference} day(s) left`;
+        }
+
+        taskText.textContent = `${task.name} (${task.subject}) · ${task.deadline} · ${deadlineLabel}`;
+        
         const completeButton = document.createElement("button");
 
         completeButton.textContent =
