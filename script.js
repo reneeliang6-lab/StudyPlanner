@@ -3,7 +3,8 @@ const taskInput = document.getElementById("taskInput");
 const deadlineInput = document.getElementById("deadlineInput");
 const taskList = document.getElementById("taskList");
 const subjectInput = document.getElementById("subjectInput");
-
+const statusFilter = document.getElementById("statusFilter");   
+const subjectFilter = document.getElementById("subjectFilter");
 let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
 
 function saveTasks() {
@@ -43,7 +44,20 @@ taskForm.addEventListener("submit", function(event) {
 function displayTasks() {
     taskList.innerHTML = "";
 
-    tasks.forEach(function(task) {
+    const visibleTasks = tasks.filter(function(task) {
+    const matchesStatus =
+        statusFilter.value === "all" ||
+        (statusFilter.value === "completed" && task.completed) ||
+        (statusFilter.value === "active" && !task.completed);
+
+    const matchesSubject =
+        subjectFilter.value === "all" ||
+        task.subject === subjectFilter.value;
+
+    return matchesStatus && matchesSubject;
+    });
+
+    visibleTasks.forEach(function(task) {
         const li = document.createElement("li");
 
         const taskText = document.createElement("span");
@@ -146,5 +160,8 @@ function updateStats() {
     document.getElementById("progressText").textContent = 
         percentage + "% completed";
 }
+
+statusFilter.addEventListener("change", displayTasks);
+subjectFilter.addEventListener("change", displayTasks);
 
 displayTasks();
